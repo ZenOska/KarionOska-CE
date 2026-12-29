@@ -6,7 +6,7 @@
 
 *The open-source intelligent control system for automated vehicles.*
 
-![License](https://img.shields.io/badge/license-AGPL--3.0-green)
+![License](https://img.shields.io/badge/license-GPL--3.0-green)
 ![Edition](https://img.shields.io/badge/edition-Community%20Edition-0a7ea4)
 ![Organization](https://img.shields.io/badge/organization-OSKA-black)
 ![Status](https://img.shields.io/badge/status-active%20development-blue)
@@ -20,7 +20,7 @@
 
 **KarionOska-CE** is the **open-source Community Edition** of **KARION** (*Kinetic Automotive Reasoning & Intelligent Operations Network*), built under the **OSKA** initiative.
 
-It is designed as an open foundation that developers, researchers, and enthusiasts can freely **explore, modify, experiment with, and build on** — while ensuring that derivatives and improvements stay open source under strong copyleft (**AGPL-3.0**).
+It is designed as an open foundation that developers, researchers, and enthusiasts can freely **explore, modify, experiment with, and build on** — while ensuring that derivatives and improvements stay open source under strong copyleft (**GPL-3.0**).
 
 > **Karion: the intelligent control system for automated vehicles.**
 
@@ -72,19 +72,19 @@ flowchart LR
 
 ## Open Source & Licensing (Dual-License Model)
 
-### Community Edition (`KarionOska-CE`) — **AGPL-3.0**
+### Community Edition (`KarionOska-CE`) — **GPL-3.0**
 
-This repository is licensed under the **GNU Affero General Public License v3.0 (AGPL-3.0)**. In plain terms:
+This repository is licensed under the **GNU General Public License v3.0 (GPL-3.0)**. In plain terms:
 
 - **You can** view, run, modify, experiment with, and share this software freely.
-- **If you modify it and distribute it** — or run a modified version over a network/cloud as a service — **you must keep your changes open source under AGPL-3.0.**
+- **If you modify it and distribute it**, **you must keep your changes open source under GPL-3.0.**
 - **You cannot** take this codebase closed-source to sell or hide your modifications.
 
 See the full license text in [LICENSE](./LICENSE).
 
 ### Commercial / Proprietary Edition (`KARION`)
 
-**OSKA (`ZenOska`)** also maintains a separate **proprietary commercial edition** of KARION for organizations requiring closed-source deployment, custom integrations, or commercial licensing without AGPL-3.0 copyleft obligations.
+**OSKA (`ZenOska`)** also maintains a separate **proprietary commercial edition** of KARION for organizations requiring closed-source deployment, custom integrations, or commercial licensing without GPL-3.0 copyleft obligations.
 
 - **Commercial licensing inquiries:** inkeskdozing@gmail.com
 
@@ -95,7 +95,7 @@ See the full license text in [LICENSE](./LICENSE).
 KarionOska-CE is currently in **early architecture and development** under **OSKA (`ZenOska`)**.
 
 - [x] Project identity and Community Edition definition
-- [x] Strong copyleft licensing (`AGPL-3.0`) and dual-licensing clarity
+- [x] Strong copyleft licensing (`GPL-3.0`) and dual-licensing clarity
 - [x] Contributor guidelines
 - [ ] Core architecture specification
 - [ ] Base reasoning and orchestration engine
