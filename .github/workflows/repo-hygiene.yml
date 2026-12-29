@@ -1,0 +1,38 @@
+name: Secret Hygiene & Repo Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  hygiene:
+    name: Basic Secret & File Hygiene
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check for forbidden secret files
+        run: |
+          BAD_FILES=$(git ls-files | grep -E '(^\.env$|\.env\.(local|prod|production|staging)$|\.(pem|key|p12|pfx)$|id_rsa)' || true)
+          if [ -n "$BAD_FILES" ]; then
+            echo "::error::Forbidden secret/key files tracked in repository:"
+            echo "$BAD_FILES"
+            exit 1
+          fi
+          echo "No forbidden secret files detected."
+
+      - name: Scan for common hardcoded secret patterns
+        run: |
+          MATCHES=$(git grep -nE '(ghp_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{82}|AKIA[0-9A-Z]{16}|-----BEGIN (RSA|EC|OPENSSH|PRIVATE) KEY-----)' -- ':!.github/workflows/repo-hygiene.yml' || true)
+          if [ -n "$MATCHES" ]; then
+            echo "::error::Potential hardcoded secret detected:"
+            echo "$MATCHES"
+            exit 1
+          fi
+          echo "Secret pattern scan passed."
